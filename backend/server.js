@@ -13,7 +13,9 @@ dotenv.config()
 // console.log(result);
 // console.log(process.env.AUTHUSERNAME);
 app.use(cors());
-
+app.get("/", (req, res) => {
+  res.send("Marrazo Backend is Running 🚀");
+});
 app.use(express.json())
 app.use(router)
 app.use(require("./routers/categoryRoute"))
