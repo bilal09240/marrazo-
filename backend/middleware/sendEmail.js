@@ -23,7 +23,7 @@ const sendEmail = (to, subject,html) => {
         html: html,
     };
     return transporter.sendMail(mailOptions);
-};console.log("AUTHUSERNAME:", process.env.AUTHUSERNAME);
-console.log("PASSWORD:", process.env.PASSWORD);
+};
+// console.log("PASSWORD:", process.env.PASSWORD);
 
 module.exports = { transporter, sendEmail };

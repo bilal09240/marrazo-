@@ -19,7 +19,9 @@ app.use(router)
 app.use(require("./routers/categoryRoute"))
 app.use(require("./routers/productRoute"))
 app.use("/uploads", express.static("uploads/"))
+const PORT = process.env.PORT || 5000;
 
-connectDB().then(app.listen(process.env.PORT, () => {
-    console.log(`server running on port ${process.env.PORT}`);
+
+connectDB().then(app.listen(PORT, () => {
+    console.log(`server running on port ${PORT}`);
 }))
