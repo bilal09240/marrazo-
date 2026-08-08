@@ -2,7 +2,7 @@ import React from 'react'
 import Topnavigation from './Topnavigation'
 import Hotdeals from './Hotdeals'
 import Specialoffer from './Specialoffer'
-import Producttag from './Producttag'
+// import Producttag from './Producttag'
 import Newsletter from './Newsletter'
 import Testimonials from './Testimonials'
 

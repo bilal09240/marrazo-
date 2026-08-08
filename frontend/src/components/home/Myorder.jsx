@@ -124,8 +124,7 @@ className="order-item-row"
 
 <img
 
-src={`http://localhost:5000/uploads/${item.product_id.image}`}
-
+src={`${process.env.REACT_APP_API_URL}/uploads/${item.product_id.image}`}
 width="80"
 
 className="order-item-img"

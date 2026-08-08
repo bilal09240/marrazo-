@@ -87,7 +87,7 @@ function ProductCard({ p }) {
       {/* Product Image */}
       <div style={{ position: "relative" }}>
       <img
-  src={`http://localhost:5000/uploads/${p.image}`}
+src={`${process.env.REACT_APP_API_URL}/uploads/${p.image}`}
   alt={p.name}
   style={{
     width: "100%",
