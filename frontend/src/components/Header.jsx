@@ -1,17 +1,18 @@
 import axios from 'axios';
 import React, { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 export default function Header() {
   const token = localStorage.getItem("token")
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const logout = () => { localStorage.removeItem("token"); navigate("/"); };
   const [category, setCategory] = useState([])
+  const [searchQuery, setSearchQuery] = useState(searchParams.get("q") || "");
   // console.log(category);
   const handleCategory = async () => {
     try {
       const response = await axios.post(`${process.env.REACT_APP_API_URL}/get`)
-      setCategory(response.data.data)
+      setCategory(Array.isArray(response.data?.data) ? response.data.data : [])
     } catch (error) {
       console.log("error", error)
     }
@@ -19,6 +20,16 @@ export default function Header() {
   useEffect(() => {
     handleCategory()
   }, [])
+  useEffect(() => {
+    setSearchQuery(searchParams.get("q") || "");
+  }, [searchParams]);
+  const handleSearch = (e) => {
+    e.preventDefault();
+    const params = new URLSearchParams();
+    if (searchQuery.trim()) params.set("q", searchQuery.trim());
+    const qs = params.toString();
+    navigate(qs ? `/search?${qs}` : "/search");
+  };
   return (
     <div>
       <header className="header-style-1">
@@ -247,45 +258,21 @@ export default function Header() {
                 {/* /.contact-row */}
                 {/* ============================================================= SEARCH AREA ============================================================= */}
                 <div className="search-area">
-                  <form>
-                    <div className="control-group">
-                      <ul className="categories-filter animate-dropdown">
-                        <li className="dropdown">
-                          {" "}
-                          <a
-                            className="dropdown-toggle"
-                            data-toggle="dropdown"
-                            href="category.html"
-                          >
-                            Categories <b className="caret" />
-                          </a>
-                          <ul className="dropdown-menu" role="menu">
-                            <li className="menu-header">Computer</li>
-                            <li role="presentation">
-                              <a role="menuitem" tabIndex={-1} href="category.html">
-                                - Clothing
-                              </a>
-                            </li>
-                            <li role="presentation">
-                              <a role="menuitem" tabIndex={-1} href="category.html">
-                                - Electronics
-                              </a>
-                            </li>
-                            <li role="presentation">
-                              <a role="menuitem" tabIndex={-1} href="category.html">
-                                - Shoes
-                              </a>
-                            </li>
-                            <li role="presentation">
-                              <a role="menuitem" tabIndex={-1} href="category.html">
-                                - Watches
-                              </a>
-                            </li>
-                          </ul>
-                        </li>
-                      </ul>
-                      <input className="search-field" placeholder="Search here..." />
-                      <a className="search-button" href="#" />{" "}
+                  <form onSubmit={handleSearch}>
+                    <div className="control-group" style={{ display: "flex" }}>
+                      <input
+                        className="search-field"
+                        placeholder="Search here..."
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                        style={{ flex: 1, width: "auto", borderRadius: "999px 0 0 999px", padding: "18px 20px" }}
+                      />
+                      <button
+                        type="submit"
+                        className="search-button"
+                        aria-label="Search"
+                        style={{ border: "none" }}
+                      />{" "}
                     </div>
                   </form>
                 </div>

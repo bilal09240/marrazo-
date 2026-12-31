@@ -64,6 +64,7 @@ function App() {
           {/* admin routes... */}
           <Route path="/admin" element={<Login />} />
           <Route path="/categorys/:id" element={<Categorys />} />
+          <Route path="/search" element={<Categorys />} />
           <Route path="/add-cart" element={<Shopingcart />} />
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/my-orders" element={<Myorder />} />

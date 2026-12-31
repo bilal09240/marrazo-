@@ -180,8 +180,9 @@ module.exports.searchProduct = async (req, res) => {
         let filter = {};
 
         if (name) {
+            const escapedName = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
             filter.name = {
-                $regex: name,
+                $regex: escapedName,
                 $options: "i"
             };
         }
@@ -190,8 +191,8 @@ module.exports.searchProduct = async (req, res) => {
             filter.category_id = category;
         }
 
-        if (status !== "") {
-            filter.status = status === "true";
+        if (status !== undefined && status !== "") {
+            filter.status = status === "true" || status === true;
         }
 
         const products = await productModel.find(filter)

@@ -228,7 +228,7 @@ export default function Newproduct() {
     try {
       const response=await axios.get(`${process.env.REACT_APP_API_URL}/get`)
       console.log("PPPPP",response.data.data)
-      setProduct(response.data.data)
+      setProduct(Array.isArray(response.data?.data) ? response.data.data : [])
       
     } catch (error) {
       console.log("error",error)
@@ -244,10 +244,8 @@ useEffect(() => {
       id="product-tabs-slider"
       className="scroll-tabs outer-top-vs"
       style={{
-        width: "78%",
-        padding: "21px 20px 21px 17px",
-        paddingLeft: "25px",
-        marginLeft: "21%"
+        width: "100%",
+        padding: "21px 20px",
       }}
     >
       {/* Header */}

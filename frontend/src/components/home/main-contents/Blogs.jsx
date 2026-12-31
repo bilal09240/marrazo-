@@ -11,11 +11,11 @@ export default function Blogs() {
     return (
         <div>
             <section className="section latest-blog outer-bottom-vs" style={{
-                marginLeft: "21%",
-                paddingLeft: "23px",
-                paddingBottom: "15px",
-                paddingRight: "6px",
+                marginLeft: "1%",
                 marginRight: "1%",
+                paddingLeft: "20px",
+                paddingRight: "20px",
+                paddingBottom: "15px",
             }}>
                 <h3 className="section-title">Latest from Blog</h3>
 

@@ -9,7 +9,6 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 import Homedetails from './Homedetails';
 import Infobox from './Infobox.jsx';
-import Sidebar from './sidebar/Sidebar.jsx';
 import Brandcarousel from './Brandcarousel.jsx';
 import Maincontents from './main-contents/Maincontents.jsx';
 
@@ -17,7 +16,6 @@ export default function Home() {
     return (
         <div>
             <Header />  
-            <Sidebar/>      
             <Maincontents/>
             {/* <Brandcarousel/>     */}
             <Infobox />
