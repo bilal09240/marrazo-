@@ -87,7 +87,15 @@ function ProductCard({ p }) {
       {/* Product Image */}
       <div style={{ position: "relative" }}>
       <img
-src={`${process.env.REACT_APP_API_URL}/uploads/${p.image}`}
+  src={
+    p.image
+      ? `${process.env.REACT_APP_API_URL}/uploads/${p.image}`
+      : `${process.env.REACT_APP_API_URL}/uploads/no-img.jpg`
+  }
+  onError={(e) => {
+    e.currentTarget.onerror = null;
+    e.currentTarget.src = `${process.env.REACT_APP_API_URL}/uploads/no-img.jpg`;
+  }}
   alt={p.name}
   style={{
     width: "100%",
@@ -222,16 +230,20 @@ export default function Newproduct() {
 
  
   const[product,setProduct]=useState([])
+  const[loading,setLoading]=useState(true)
    const row1 = product.slice(0, 4);
   const row2 = product.slice(4, 8);
   const handleProduct=async()=>{
+    setLoading(true)
     try {
       const response=await axios.get(`${process.env.REACT_APP_API_URL}/get`)
-      console.log("PPPPP",response.data.data)
       setProduct(Array.isArray(response.data?.data) ? response.data.data : [])
       
     } catch (error) {
       console.log("error",error)
+      setProduct([])
+    } finally {
+      setLoading(false)
     }
   }
 useEffect(() => {
@@ -268,32 +280,44 @@ useEffect(() => {
         </h3>
       </div>
 
-      {/* First Row */}
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(4, 1fr)",
-          gap: "22px",
-          marginBottom: "22px",
-        }}
-      >
-        {row1.map((p, idx) => (
-          <ProductCard key={idx} p={p} />
-        ))}
-      </div>
+      {loading ? (
+        <div style={{ textAlign: "center", padding: "40px 0", color: "#555" }}>
+          <h4>Loading products...</h4>
+        </div>
+      ) : product.length === 0 ? (
+        <div style={{ textAlign: "center", padding: "40px 0", color: "#555" }}>
+          <h4>No products available right now.</h4>
+        </div>
+      ) : (
+        <>
+          {/* First Row */}
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(4, 1fr)",
+              gap: "22px",
+              marginBottom: "22px",
+            }}
+          >
+            {row1.map((p, idx) => (
+              <ProductCard key={p._id || idx} p={p} />
+            ))}
+          </div>
 
-      {/* Second Row */}
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(4, 1fr)",
-          gap: "22px",
-        }}
-      >
-        {row2.map((p, idx) => (
-          <ProductCard key={idx} p={p} />
-        ))}
-      </div>
+          {/* Second Row */}
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(4, 1fr)",
+              gap: "22px",
+            }}
+          >
+            {row2.map((p, idx) => (
+              <ProductCard key={p._id || idx} p={p} />
+            ))}
+          </div>
+        </>
+      )}
     </div>
   );
 }

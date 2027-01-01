@@ -123,12 +123,18 @@ className="order-item-row"
 >
 
 <img
-
-src={`${process.env.REACT_APP_API_URL}/uploads/${item.product_id.image}`}
-width="80"
-
-className="order-item-img"
-
+  src={
+    item.product_id?.image
+      ? `${process.env.REACT_APP_API_URL}/uploads/${item.product_id.image}`
+      : `${process.env.REACT_APP_API_URL}/uploads/no-img.jpg`
+  }
+  onError={(e) => {
+    e.currentTarget.onerror = null;
+    e.currentTarget.src = `${process.env.REACT_APP_API_URL}/uploads/no-img.jpg`;
+  }}
+  alt={item.product_id?.name || "Product"}
+  width="80"
+  className="order-item-img"
 />
 
 <div className="order-item-info">

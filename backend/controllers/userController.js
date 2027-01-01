@@ -103,7 +103,8 @@ module.exports.forgotPassword = async (req, res) => {
             { expiresIn: "15m" }
         );
 
-        const link = `http://localhost:3000/reset-password/${token}`;
+        const frontendUrl = (process.env.FRONTEND_URL || "http://localhost:3000").replace(/\/+$/, "");
+        const link = `${frontendUrl}/reset-password/${token}`;
 
         const html = `
             <h2>Reset Password</h2>

@@ -425,7 +425,15 @@ export default function Categorys() {
     <div className="card" onClick={() => navigate(`/detail/${item._id}`)}>
 
       <img
-        src={`${process.env.REACT_APP_API_URL}/uploads/${item.image}`}
+        src={
+          item.image
+            ? `${process.env.REACT_APP_API_URL}/uploads/${item.image}`
+            : `${process.env.REACT_APP_API_URL}/uploads/no-img.jpg`
+        }
+        onError={(e) => {
+          e.currentTarget.onerror = null;
+          e.currentTarget.src = `${process.env.REACT_APP_API_URL}/uploads/no-img.jpg`;
+        }}
         className="card-img-top"
         style={{ height: "220px", objectFit: "cover" }}
         alt={item.name}

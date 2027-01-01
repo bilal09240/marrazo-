@@ -560,7 +560,15 @@ export default function Detail() {
                                     className="img-responsive"
                                     /* NOTE: optional chaining — product is guaranteed non-null here,
                                        but keep this pattern defensive in case fields are missing */
-                                    src={`${process.env.REACT_APP_API_URL}/uploads/${product?.image}`}
+                                    src={
+                                      product?.image
+                                        ? `${process.env.REACT_APP_API_URL}/uploads/${product.image}`
+                                        : `${process.env.REACT_APP_API_URL}/uploads/no-img.jpg`
+                                    }
+                                    onError={(e) => {
+                                      e.currentTarget.onerror = null;
+                                      e.currentTarget.src = `${process.env.REACT_APP_API_URL}/uploads/no-img.jpg`;
+                                    }}
                                     alt={product?.name || "Product image"}
                                     data-echo="assets/images/products/p1.jpg"
                                   />

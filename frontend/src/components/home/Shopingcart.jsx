@@ -178,9 +178,13 @@ export default function Shopingcart() {
                                   src={
                                     item.product_id?.image
                                       ? `${process.env.REACT_APP_API_URL}/uploads/${item.product_id.image}`
-                                      : '/assets/images/blank.gif'
+                                      : `${process.env.REACT_APP_API_URL}/uploads/no-img.jpg`
                                   }
-                                  alt=""
+                                  onError={(e) => {
+                                    e.currentTarget.onerror = null;
+                                    e.currentTarget.src = `${process.env.REACT_APP_API_URL}/uploads/no-img.jpg`;
+                                  }}
+                                  alt={item.product_id?.name || "Product"}
                                 />
                               </Link>
                             </td>
